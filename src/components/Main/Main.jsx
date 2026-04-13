@@ -1,18 +1,27 @@
+import React from "react";
+import styled from "styled-components";
 import Card from "../Card/Card";
-import "./Main.css";
+
+const Wrapper = styled.div`
+  display: flex;
+  justify-content: center;
+`;
+
+const Container = styled.div`
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+`;
 
 function Main({ cards }) {
   return (
-    <div className="main">
-      {cards.map((card) => (
-        <Card
-          key={card.id}
-          title={card.title}
-          description={card.description}
-          image={card.image}
-        />
-      ))}
-    </div>
+    <Wrapper>
+      <Container>
+        {cards.map((card) => (
+          <Card key={card.id} card={card} />
+        ))}
+      </Container>
+    </Wrapper>
   );
 }
 
